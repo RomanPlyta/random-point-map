@@ -1,0 +1,162 @@
+.map-tools {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.zoom-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.land-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tool-btn {
+  background-color: #eaddcf;
+  color: #000;
+  border: var(--main-border);
+  border-radius: 8px;
+  font-weight: 900;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.tool-btn:hover {
+  background-color: #d0c2b2;
+}
+
+.zoom-btn {
+  width: 44px;
+  height: 44px;
+  font-size: 28px;
+}
+
+.land-toggle-btn {
+  width: 195px; 
+  height: 44px;
+  padding: 0 10px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.land-toggle-btn.active {
+  background-color: #6fcf97;
+}
+
+.land-toggle-btn.active:hover {
+  background-color: #5cba85;
+}
+
+.warning-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.warning-icon {
+  width: 34px;
+  height: 34px;
+  background-color: #eb5757;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 20px;
+  cursor: help;
+  border: var(--main-border);
+}
+
+.warning-tooltip {
+  visibility: hidden;
+  width: 220px;
+  background-color: #eaddcf;
+  color: #000;
+  text-align: center;
+  border-radius: 8px;
+  padding: 10px;
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 12px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  font-size: 14px;
+  font-weight: 700;
+  pointer-events: none;
+  border: var(--main-border);
+}
+
+.warning-tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent transparent var(--main-border-color) transparent;
+}
+
+.warning-container:hover .warning-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .map-tools {
+    top: 15px;
+    left: 15px;
+    gap: 15px;
+  }
+
+  .settings-controls {
+    gap: 10px;
+  }
+
+  .zoom-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 32px;
+  }
+
+  .land-toggle-btn {
+    width: 210px;
+    height: 50px;
+    font-size: 15px;
+  }
+
+  .warning-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+  
+  .warning-tooltip {
+    width: 180px;
+    font-size: 12px;
+  }
+}
